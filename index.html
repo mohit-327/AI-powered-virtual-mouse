@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Virtual Mouse | Hand Gesture Recognition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animate-gradient {
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #1e3a8a);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .control-panel {
+            border-left: 4px solid #00f2ff;
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans selection:bg-blue-500 selection:text-white">
+
+    <header class="relative min-h-screen flex items-center justify-center overflow-hidden animate-gradient">
+        <div class="container mx-auto px-6 text-center z-10">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300">
+                AI Powered Virtual Mouse
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-300 mb-10 max-w-2xl mx-auto">
+                Next-Gen Touchless Human-Computer Interaction
+            </p>
+            
+            <div class="glass p-8 rounded-3xl max-w-md mx-auto control-panel mb-10">
+                <h3 class="text-cyan-400 font-mono mb-4 tracking-tighter uppercase">System Control Center</h3>
+                <div id="status" class="bg-black/40 p-3 rounded-xl mb-6 font-mono text-cyan-400 text-sm">
+                    Status: READY_TO_INITIALIZE
+                </div>
+                <div class="flex gap-4 justify-center">
+                    <button onclick="control('start')" class="px-6 py-3 bg-cyan-500 hover:bg-cyan-400 text-black font-bold rounded-full transition-all transform hover:scale-105">
+                        <i class="fas fa-play mr-2"></i> START
+                    </button>
+                    <button onclick="control('stop')" class="px-6 py-3 border-2 border-red-500 text-red-500 hover:bg-red-500/10 font-bold rounded-full transition-all">
+                        <i class="fas fa-stop mr-2"></i> STOP
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 gap-2 mt-6 text-[10px] opacity-60 uppercase tracking-widest">
+                    <div> Hover : Punch</div>
+                    <div> Left Click : Pinch Thumb and Index</div>
+                    <div> Right Click : Pinch Thumb and Middle</div>
+                    <div> Scroll Up : Index up</div>
+                    <div> Scroll Down : Middle up</div>
+                </div>
+            </div>
+
+            <div class="flex justify-center">
+                <a href="#about" class="text-slate-400 hover:text-white animate-bounce">
+                    <i class="fas fa-chevron-down text-2xl"></i>
+                </a>
+            </div>
+        </div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[120px] -z-0"></div>
+    </header>
+
+    <section id="about" class="py-24 container mx-auto px-6">
+        <div class="glass p-8 md:p-12 rounded-3xl border border-white/10 max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold mb-6 text-blue-400">Project Vision </h2>
+            <p class="text-lg leading-relaxed text-slate-400">
+                This project utilizes **Computer Vision** [cite: 2, 34] and advanced hand tracking to redefine human-computer interaction[cite: 6]. By processing real-time video feeds, the system allows users to control cursor movement [cite: 45] and perform actions using intuitive hand gestures[cite: 6, 22].
+            </p>
+        </div>
+    </section>
+
+    <section class="py-24 container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-16">System Architecture</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+            <div class="relative p-6 glass rounded-2xl">
+                <div class="text-3xl font-bold text-blue-500 mb-2">01</div>
+                <h4 class="font-bold text-lg mb-2">Webcam Input</h4>
+                <p class="text-xs text-slate-400">Captures 640x480 raw video stream in real-time. </p>
+            </div>
+            <div class="relative p-6 glass rounded-2xl">
+                <div class="text-3xl font-bold text-blue-500 mb-2">02</div>
+                <h4 class="font-bold text-lg mb-2">MediaPipe</h4>
+                <p class="text-xs text-slate-400">Extracts 21 3D hand landmarks for precise tracking. [cite: 35]</p>
+            </div>
+            <div class="relative p-6 glass rounded-2xl">
+                <div class="text-3xl font-bold text-blue-500 mb-2">03</div>
+                <h4 class="font-bold text-lg mb-2">Logic Engine</h4>
+                <p class="text-xs text-slate-400">Calculates Euclidean distances for gesture mapping. [cite: 72]</p>
+            </div>
+            <div class="relative p-6 glass rounded-2xl">
+                <div class="text-3xl font-bold text-blue-500 mb-2">04</div>
+                <h4 class="font-bold text-lg mb-2">PyAutoGUI</h4>
+                <p class="text-xs text-slate-400">Triggers OS-level mouse movements and click events. [cite: 36]</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/10 bg-slate-950 text-center">
+        <p class="text-slate-500">Created by <span class="text-cyan-400 font-bold">NEURAL NINJAS</span></p>
+        <p class="text-slate-600 text-sm">Pimpri Chinchwad University | B-Tech AI/ML</p>
+    </footer>
+
+    <script>
+        function control(action) {
+            const statusElement = document.getElementById("status");
+            statusElement.innerText = "STATUS: PROCESSING_REQUEST...";
+            
+            fetch(`/${action}`)
+                .then(res => res.text())
+                .then(data => {
+                    statusElement.innerText = "STATUS: " + data.toUpperCase();
+                })
+                .catch(err => {
+                    statusElement.innerText = "STATUS: CONNECTION_ERROR";
+                });
+        }
+    </script>
+</body>
+</html>
